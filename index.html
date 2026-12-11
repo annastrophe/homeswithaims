@@ -507,6 +507,10 @@ form .btn{border-radius:14px;font-size:17px;font-weight:700;padding:18px}
 .book-float{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:none;background:#25D366;color:#0B2B18;padding:15px 20px;border-radius:999px;font-weight:700;font-size:16px;text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.22)}
 @media (max-width:700px){.book-float{display:block}.site-footer{padding-bottom:110px}}
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4D7TKWCKWS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4D7TKWCKWS');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{link_url:a.href});});</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -934,8 +938,9 @@ form .btn{border-radius:14px;font-size:17px;font-weight:700;padding:18px}
     var data = {};
     new FormData(form).forEach(function (v, k) { if (k !== '_next' && k !== '_honey') data[k] = v; });
     data.Mobile = String(data.Mobile).replace(/\D/g, '').replace(/^65(?=\d{8}$)/, '');
-    data._subject = 'New consultation request: ' + data['Planning to'] + ', ' + (data.Area || 'area not given') + ' (' + data.Name + ')';
+    data._subject = '[homeswithaims.com] Consultation request: ' + data['Planning to'] + ', ' + (data.Area || 'area not given') + ' (' + data.Name + ')';
     data['Submitted from'] = location.href;
+    data['Source site'] = 'homeswithaims.com';
     err.hidden = true;
     btn.disabled = true; btn.textContent = 'Sending…';
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
@@ -945,6 +950,7 @@ form .btn{border-radius:14px;font-size:17px;font-weight:700;padding:18px}
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (!(res && (res.success === true || res.success === 'true'))) throw new Error();
       thanks.classList.add('show'); thanks.focus();
+      if (window.gtag) { try { gtag('event', 'generate_lead', { lead_method: 'consultation_form', planning_to: data['Planning to'] }); } catch (x) {} }
     }).catch(function () {
       btn.disabled = false; btn.textContent = 'Book my consultation';
       err.textContent = "That didn't go through. Try again, or WhatsApp us on 8736&nbsp;8736.";
